@@ -1,0 +1,58 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.nav-bar{
+    display: flex;
+    padding-left: 250px;
+    background-color: white;
+    text-align: center;
+gap: 40px;
+padding-top: 15px;
+
+}
+.section3{
+    width: 23vw;
+    height: 30px;
+background-color:white;
+margin-left:1170px;
+border-radius: 30px;
+
+}
+ .mb-4{
+    border-radius: 30px;
+    padding-left: 265px;
+ }   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
