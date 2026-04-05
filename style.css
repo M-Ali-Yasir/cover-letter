@@ -14,18 +14,15 @@ padding-top: 15px;
 
 }
 .section3{
-    width: 23vw;
-    height: 30px;
-background-color:white;
-margin-left:1170px;
+    padding-left: 1110px;
+width: 23vw;
+transform: translateY(-100px);
 border-radius: 30px;
-
 }
- .mb-4{
-    border-radius: 30px;
-    padding-left: 265px;
- }   
 
+#section5{
+    padding-left: 200px;
+}
 
 
 

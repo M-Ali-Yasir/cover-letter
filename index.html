@@ -1,477 +1,557 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="bg-light text dark">
-    <div class="nav-bar">  
-<img src="Screenshot 2026-04-05 155000.png" alt="">
-<p>AboutUs</p>
-<p>People</p>
-<p><div class="dropdown">
-    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-      Tools
-    </button>
-    <ul class="dropdown-menu">
-      <li><button class="dropdown-item" type="button">Ai resume Buillder</button></li>
-      <li><button class="dropdown-item" type="button">Resume Checker</button></li>
-      <li><button class="dropdown-item" type="button">Cover Letter Hub</button></li>
-    </ul>
-  </div></p>
-<p>Jobs</p>
-<p>Login</p>
-<p>Join Now</p>
-<p><img src="Screenshot 2026-04-05 160736.png" alt=""></p>
-
-    </div>
-<br>
-<div><style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HiringMine – Cover Letter Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --purple:#6251e0;--purple-dk:#4338ca;
+      --teal:#2a7a62;--page-bg:#eef0eb;
+      --border:#e5e7eb;--text:#111827;
+      --muted:#6b7280;--lt:#9ca3af;
+      --step:#2a7a62;
     }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--page-bg);color:var(--text);font-size:14px}
+
+    /* ── NAVBAR ── */
+    .site-nav{
+      background:#fff;border-bottom:1px solid var(--border);
+      padding:0 28px;height:58px;
+      display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;
+    }
+    .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+    .nav-links a{
+      font-size:13.5px;font-weight:500;color:#374151;
+      text-decoration:none;padding:6px 13px;border-radius:6px;
+      transition:color .15s;display:flex;align-items:center;gap:4px;
+    }
+    .nav-links a:hover{color:var(--purple)}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .btn-emp{
+      background:var(--purple);color:#fff;font-size:13px;font-weight:600;
+      padding:8px 20px;border-radius:999px;border:none;cursor:pointer;white-space:nowrap;
+      transition:background .15s;
+    }
+    .btn-emp:hover{background:var(--purple-dk)}
+    .toggle-wrap{display:flex;align-items:center;gap:5px}
+    .toggle-sw{
+      width:40px;height:21px;background:#c5c9d0;border-radius:999px;
+      position:relative;cursor:pointer;border:none;flex-shrink:0;
+    }
+    .toggle-sw::after{
+      content:'';position:absolute;top:2.5px;left:3px;
+      width:16px;height:16px;background:#fff;border-radius:50%;
+    }
+
+    /* ── HERO ── */
+    .hero-wrap{padding:20px 24px 0}
     .hero{
-        width: 80vw;
-        margin-left: 100px;
+      background:linear-gradient(108deg,
+        #1b5c4a 0%,#226b58 18%,#2e7d64 36%,
+        #4e7a3a 58%,#967535 80%,#b8762a 100%);
+      border-radius:18px;padding:40px 46px 36px;
+      color:#fff;position:relative;overflow:hidden;
     }
-    body {
-        background: #f5f5f5;
-        padding: 20px;
+    .hero::after{
+      content:'';position:absolute;right:0;top:0;bottom:0;width:42%;
+      background:radial-gradient(ellipse at 90% 50%,rgba(184,118,42,.32) 0%,transparent 65%);
+      pointer-events:none;
     }
-    
-    /* HERO SECTION */
-    .hero {
-        background: linear-gradient(135deg, #0f766e, #f59e0b);
-        border-radius: 20px;
-        padding: 40px;
-        color: #000;
+    .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .hero-badge{
+      background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.28);
+      color:rgba(255,255,255,.92);font-size:12px;font-weight:600;
+      padding:5px 15px;border-radius:999px;letter-spacing:.02em;
     }
-    
-    /* BADGES */
-    .badges {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
+    .hero-title{
+      font-family:'Sora',sans-serif;font-weight:800;
+      font-size:clamp(22px,3vw,38px);line-height:1.18;
+      color:#fff;margin-bottom:14px;max-width:700px;
     }
-    
-    .badge {
-        background: rgba(255,255,255,0.2);
-        padding: 8px 14px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: 600;
+    .hero-sub{
+      font-size:14px;color:rgba(255,255,255,.88);
+      line-height:1.62;max-width:560px;margin-bottom:28px;
     }
-    
-    /* TITLE */
-    .hero h1 {
-        font-size: 42px;
-        font-weight: 800;
-        margin-bottom: 15px;
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .btn-white{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fff;color:#111827;font-size:12.5px;font-weight:700;
+      padding:10px 22px;border-radius:999px;border:none;cursor:pointer;
+      letter-spacing:.04em;transition:opacity .15s;
     }
-    
-    /* DESCRIPTION */
-    .hero p {
-        max-width: 650px;
-        font-size: 16px;
-        line-height: 1.6;
-        margin-bottom: 25px;
+    .btn-white:hover{opacity:.9}
+    .btn-studio-outline{
+      display:inline-flex;align-items:center;gap:8px;
+      background:transparent;color:#fff;font-size:12.5px;font-weight:600;
+      padding:9px 20px;border-radius:999px;
+      border:1.5px solid rgba(255,255,255,.55);cursor:pointer;
+      transition:background .15s;
     }
-    
-    /* BUTTONS */
-    .buttons {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 20px;
+    .btn-studio-outline:hover{background:rgba(255,255,255,.12)}
+    .hero-pills{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(0,0,0,.28);color:rgba(255,255,255,.85);
+      font-size:11.5px;padding:5px 14px;border-radius:999px;
     }
-    
-    .btn {
-        padding: 12px 20px;
-        border-radius: 30px;
-        font-weight: bold;
-        cursor: pointer;
-        border: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-    
-    /* PRIMARY BUTTON */
-    .btn-primary {
-        background: #fff;
-        color: #000;
-    }
-    
-    /* SECONDARY BUTTON */
-    .btn-secondary {
-        background: transparent;
-        color: #fff;
-        border: 1px solid #fff;
-    }
-    
-    /* FOOT INFO */
-    .info {
-        display: flex;
-        gap: 15px;
-    }
-    
-    .info-box {
-        background: rgba(255,255,255,0.2);
-        padding: 8px 14px;
-        border-radius: 20px;
-        font-size: 13px;
-    }
-    </style>
-    
-    </head>
-    <body>
-    
-    <div class="hero">
-    
-        <!-- BADGES -->
-        <div class="badges">
-            <div class="badge">Cover Letter Hub</div>
-            <div class="badge">AI + ATS + HR Quality</div>
-        </div>
-    
-        <!-- TITLE -->
-        <h1>Build job-winning cover letters in minutes.</h1>
-    
-        <!-- DESCRIPTION -->
-        <p>
-            Generate from resume and profile, score for ATS + readability,
-            rewrite by tone, save versions, and push directly to Easy Apply.
-        </p>
-    
-        <!-- BUTTONS -->
-        <div class="buttons">
-            <button class="btn btn-primary">✨ GENERATE COVER LETTER</button>
-            <button class="btn btn-secondary">✉ OPEN STUDIO</button>
-        </div>
-    
-        <!-- INFO -->
-        <div class="info">
-            <div class="info-box">💳 0 credits available</div>
-            <div class="info-box">📈 Generated: 0 | Streak: 0</div>
-        </div>
-    
-    </div></div>
 
+    /* ── PAGE GRID ── */
+    .page-grid{
+      display:grid;grid-template-columns:1fr 340px;
+      gap:20px;padding:20px 24px 40px;
+      max-width:1320px;margin:0 auto;
+    }
+    @media(max-width:900px){.page-grid{grid-template-columns:1fr}}
 
+    /* ── CARD ── */
+    .card{
+      background:#fff;border-radius:16px;padding:24px;
+      box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:20px;border:none;
+    }
+    .card:last-child{margin-bottom:0}
 
-<div>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        
-        body {
-            margin: 0;
-            background: #f6f7fb;
-        }
-        
-        /* MAIN LAYOUT */
-        .container {
-            display: flex;
-            gap: 20px;
-            padding: 20px;
-        }
-        
-        /* LEFT PANEL */
-        .left {
-            flex: 2;
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-        }
-        
-        /* RIGHT PANEL */
-        .right {
-            flex: 1;
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-        }
-        
-        /* HEADER */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .header h2 {
-            margin: 0;
-        }
-        
-        /* TOP NOTICE */
-        .notice {
-            background: #eef2ff;
-            border: 1px solid #d0d7ff;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-        
-        /* FORM ROW */
-        .row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        
-        /* INPUTS */
-        select, input {
-            flex: 1;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-        }
-        
-        /* BUTTONS */
-        .actions {
-            margin: 15px 0;
-        }
-        
-        .btn {
-            padding: 10px 16px;
-            border-radius: 20px;
-            border: none;
-            cursor: pointer;
-            margin-right: 10px;
-        }
-        
-        .generate {
-            background: #6c63ff;
-            color: white;
-        }
-        
-        .secondary {
-            background: #f0f0f0;
-        }
-        
-        /* TEXT AREA */
-        textarea {
-            width: 100%;
-            height: 220px;
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            padding: 12px;
-            margin-top: 10px;
-            resize: none;
-        }
-        
-        /* WORD COUNT */
-        .word-count {
-            font-size: 13px;
-            margin-top: 8px;
-            color: #666;
-        }
-        
-        /* SMALL BUTTONS */
-        .small-btns {
-            margin-top: 10px;
-        }
-        
-        .small-btns button {
-            padding: 6px 10px;
-            margin-right: 5px;
-            border-radius: 15px;
-            border: 1px solid #ddd;
-            background: #fff;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        
-        /* FOOTER */
-        .footer {
-            margin-top: 15px;
-        }
-        
-        .footer button {
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            background: white;
-            margin-right: 10px;
-            cursor: pointer;
-        }
-        
-        /* RIGHT PANEL CARDS */
-        .card {
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        
-        .card p {
-            font-size: 14px;
-            color: #555;
-        }
-        
-        .use-btn {
-            margin-top: 10px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            border: 1px solid #6c63ff;
-            color: #6c63ff;
-            background: transparent;
-            cursor: pointer;
-        }
-        
-        /* SECTION TITLE */
-        .section-title {
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        </style>
-        
-        </head>
-        <body>
-        
-        <div class="container">
-        
-            <!-- LEFT SIDE -->
-            <div class="left">
-        
-                <div class="notice">
-                    Sign in required to use generator, scoring, rewrite, save, export, and Easy Apply actions.
-                </div>
-        
-                <div class="header">
-                    <h2>Cover Letter Studio</h2>
-                    <small>Credits: 0 | Daily free: Used</small>
-                </div>
-        
-                <!-- FORM -->
-                <div class="row">
-                    <select><option>General</option></select>
-                    <input type="text" placeholder="Role">
-                    <input type="text" placeholder="Company">
-                </div>
-        
-                <div class="row">
-                    <select><option>Professional</option></select>
-                    <select><option>Standard</option></select>
-                    <input type="text" placeholder="Job ID (optional)">
-                    <input type="text" placeholder="Resume ID (optional)">
-                </div>
-        
-                <!-- BUTTONS -->
-                <div class="actions">
-                    <button class="btn generate">Generate</button>
-                    <button class="btn secondary">Score</button>
-                    <button class="btn secondary">Save</button>
-                </div>
-        
-                <!-- TITLE -->
-                <input type="text" placeholder="Title">
-        
-                <!-- TEXTAREA -->
-                <textarea placeholder="Cover Letter"></textarea>
-        
-                <div class="word-count">
-                    Word count: 0 (recommended: 200-300)
-                </div>
-        
-                <!-- SMALL OPTIONS -->
-                <div class="small-btns">
-                    <button>Shorten</button>
-                    <button>More Confident</button>
-                    <button>More Formal</button>
-                    <button>ATS Optimized</button>
-                    <button>Human Tone</button>
-                </div>
-        
-                <!-- FOOTER -->
-                <div class="footer">
-                    <button>Copy</button>
-                    <button>Download PDF</button>
-                    <button>Email-ready copy</button>
-                </div>
-        
-            </div>
-        
-            <!-- RIGHT SIDE -->
-            <div class="right">
-        
-                <div class="section-title">Template Gallery</div>
-        
-                <div class="card">
-                    <strong>General Professional</strong>
-                    <p>Dear Hiring Manager, I am writing to express my interest in the role...</p>
-                    <button class="use-btn">USE TEMPLATE</button>
-                </div>
-        
-                <div class="card">
-                    <strong>Mid-level Technical</strong>
-                    <p>Dear Hiring Team, I am applying for the Frontend Engineer position...</p>
-                    <button class="use-btn">USE TEMPLATE</button>
-                </div>
-        
-                <div class="section-title">How Scoring Works</div>
-                <div class="card">
-                    <strong>Job Match Score</strong>
-                    <p>Measures role and Job ID keyword alignment.</p>
-                </div>
-        
-            </div>
-        
-        </div>
+    /* ── SIGN IN ── */
+    .signin-bar{
+      display:flex;align-items:flex-start;gap:10px;
+      background:#f0faf6;border:1px solid #bfe0d5;
+      border-radius:10px;padding:12px 14px;
+      font-size:13px;color:#374151;margin-bottom:20px;line-height:1.5;
+    }
+    .signin-bar i{color:#2a7a62;font-size:15px;flex-shrink:0;margin-top:1px}
 
+    /* ── STUDIO ── */
+    .studio-hdr{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:10px;margin-bottom:18px;
+    }
+    .studio-ttl{font-family:'Sora',sans-serif;font-weight:700;font-size:17px}
+    .studio-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .btn-redeem{
+      display:inline-flex;align-items:center;gap:6px;
+      border:1.5px solid #d1d5db;border-radius:999px;
+      background:transparent;font-size:11.5px;font-weight:600;
+      color:#6b7280;padding:5px 14px;cursor:pointer;
+      transition:border-color .15s,color .15s;
+    }
+    .btn-redeem i{color:#a78bfa}
+    .btn-redeem:hover{border-color:var(--purple);color:var(--purple)}
+    .meta-cr{font-size:12px;color:var(--muted);font-weight:500}
+    .f-label{font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px}
+    .form-row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+    .f-sel,.f-inp{
+      border:1.5px solid var(--border);border-radius:9px;
+      padding:8px 12px;font-size:13px;color:var(--text);
+      font-family:'Inter',sans-serif;outline:none;
+      background:#fff;width:100%;transition:border-color .15s;
+    }
+    .f-sel:focus,.f-inp:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(98,81,224,.1)}
+    .f-inp::placeholder{color:var(--lt)}
+    .f-mode{flex:0 0 148px}.f-flex{flex:1 1 130px}
+    .f-tone{flex:0 0 148px}.f-len{flex:0 0 148px}
+    .action-row{display:flex;gap:8px;margin:14px 0 16px;flex-wrap:wrap}
+    .btn-gen{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--purple);color:#fff;font-size:13px;font-weight:700;
+      padding:9px 22px;border-radius:999px;border:none;cursor:pointer;
+      transition:background .15s;
+    }
+    .btn-gen:hover{background:var(--purple-dk)}
+    .btn-ghost{
+      display:inline-flex;align-items:center;gap:6px;
+      background:transparent;color:var(--muted);font-size:13px;font-weight:500;
+      padding:8px 16px;border-radius:999px;
+      border:1.5px solid var(--border);cursor:pointer;
+      transition:border-color .15s,color .15s;
+    }
+    .btn-ghost:hover{border-color:#9ca3af;color:var(--text)}
+    .inp-title{
+      width:100%;border:1.5px solid var(--border);border-radius:9px;
+      padding:10px 14px;font-size:13px;color:var(--lt);
+      font-family:'Inter',sans-serif;outline:none;margin-bottom:10px;
+      transition:border-color .15s;
+    }
+    .inp-title:focus{border-color:var(--purple);color:var(--text)}
+    .studio-ta{
+      width:100%;border:1.5px solid var(--border);border-radius:9px;
+      padding:12px 14px;font-size:13px;color:var(--lt);
+      font-family:'Inter',sans-serif;min-height:150px;resize:vertical;
+      outline:none;background:#fafafa;transition:border-color .15s,background .15s;
+    }
+    .studio-ta:focus{border-color:var(--purple);background:#fff}
+    .wc{font-size:11.5px;color:var(--lt);margin:6px 0 12px}
+    .rtags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .rtag{
+      display:inline-flex;align-items:center;gap:5px;
+      border:1.5px solid var(--border);border-radius:999px;
+      font-size:12px;font-weight:500;color:var(--muted);
+      padding:5px 13px;cursor:pointer;background:#fff;
+      transition:border-color .15s,color .15s;
+    }
+    .rtag:hover{border-color:var(--teal);color:var(--teal)}
+    .score-hint{font-size:12.5px;color:var(--muted);border-top:1px solid #f3f4f6;padding:12px 0 14px}
+    .export-row{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-exp{
+      display:inline-flex;align-items:center;gap:6px;
+      border:1.5px solid var(--border);border-radius:7px;
+      background:#fff;font-size:12px;font-weight:600;
+      color:var(--text);padding:7px 14px;cursor:pointer;
+      transition:border-color .15s,color .15s;
+    }
+    .btn-exp:hover{border-color:var(--purple);color:var(--purple)}
+    .btn-exp.pdf{background:var(--purple);color:#fff;border-color:var(--purple)}
+    .btn-exp.pdf:hover{background:var(--purple-dk)}
+    .btn-exp.dis{color:#c4c9d6;cursor:default}
+    .btn-exp.dis:hover{border-color:var(--border);color:#c4c9d6}
 
-</div>
-<div class="mb-4">
-<img src="assets/4.png" alt="">
-</div>
-<div class="section3">
-<img src="assets/3.png" alt="">
+    /* ── SECTIONS ── */
+    .sec-ttl{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;margin-bottom:8px}
+    .sec-body{font-size:13.5px;color:#374151;line-height:1.65;font-weight:500}
+    .jmap-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .steps-pill{background:#f3f4f6;color:var(--muted);font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px}
+    .step-row{
+      display:flex;align-items:flex-start;gap:12px;
+      border:1px solid #f0f1f3;border-radius:12px;
+      padding:13px 16px;margin-bottom:8px;
+      transition:border-color .15s,background .15s;cursor:default;
+    }
+    .step-row:hover{border-color:#d1d5db;background:#fafafa}
+    .step-num{
+      width:26px;height:26px;background:var(--step);color:#fff;
+      border-radius:50%;display:flex;align-items:center;
+      justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;
+    }
+    .step-name{font-weight:700;font-size:13.5px;margin-bottom:2px}
+    .step-desc{font-size:12px;color:var(--muted)}
+    .faq-row{
+      border:1px solid #f0f1f3;border-radius:10px;
+      padding:12px 16px;margin-bottom:8px;
+      transition:border-color .15s;cursor:pointer;
+    }
+    .faq-row:hover{border-color:#d1d5db}
+    .faq-q{font-weight:600;font-size:13px;margin-bottom:4px}
+    .faq-a{font-size:12px;color:var(--muted);line-height:1.5}
 
+    /* ── SIDEBAR ── */
+    .sb-ttl{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+    .sb-sub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+    .tmpl{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;transition:border-color .15s}
+    .tmpl:hover{border-color:var(--purple)}
+    .tmpl-name{font-weight:700;font-size:13.5px;margin-bottom:3px}
+    .tmpl-role{font-size:11.5px;color:var(--lt);margin-bottom:8px}
+    .tmpl-prev{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+    .btn-use{
+      border:1.5px solid var(--purple);color:var(--purple);
+      background:transparent;border-radius:999px;
+      font-size:11.5px;font-weight:700;padding:5px 14px;
+      cursor:pointer;transition:background .15s,color .15s;
+    }
+    .btn-use:hover{background:var(--purple);color:#fff}
+    .sc-row{border-bottom:1px solid #f3f4f6;padding:11px 0}
+    .sc-row:last-child{border-bottom:none}
+    .sc-name{font-weight:600;font-size:13px;margin-bottom:3px}
+    .sc-desc{font-size:12px;color:var(--muted)}
+    .vault-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .btn-refresh{
+      border:1.5px solid var(--purple);color:var(--purple);
+      background:transparent;border-radius:999px;
+      font-size:11px;font-weight:700;padding:4px 12px;
+      cursor:pointer;transition:background .15s,color .15s;
+    }
+    .btn-refresh:hover{background:var(--purple);color:#fff}
+    .vault-empty{font-size:12.5px;color:var(--lt)}
+    .trust-line{font-size:13px;color:#374151;line-height:1.75}
+    .trust-line::before{content:'– ';color:var(--lt)}
+
+    /* ── FLOATING CTA ── */
+    .float-cta{
+      position:fixed;bottom:24px;right:24px;
+      background:#2a7a62;color:#fff;
+      font-size:13px;font-weight:700;
+      padding:12px 22px;border-radius:999px;border:none;cursor:pointer;
+      box-shadow:0 4px 18px rgba(42,122,98,.4);
+      z-index:200;transition:background .15s,transform .15s;
+    }
+    .float-cta:hover{background:#1c5e4a;transform:translateY(-2px)}
+
+    /* ── FOOTER ── */
+    .site-footer{
+      background:linear-gradient(160deg,#4a2fd4 0%,#6b45e8 55%,#9b5be8 100%);
+      color:#fff;padding:52px 48px 0;
+    }
+    .ft-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding-bottom:48px}
+    @media(max-width:768px){.ft-grid{grid-template-columns:1fr}}
+    .ft-tagline{font-size:13px;color:rgba(255,255,255,.8);margin:8px 0 12px}
+    .ft-desc{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.7;max-width:300px;margin-bottom:24px}
+    .ft-follow{font-weight:600;font-size:14px;margin-bottom:14px}
+    .ft-socials{display:flex;gap:18px}
+    .ft-si{color:rgba(255,255,255,.8);font-size:19px;text-decoration:none;transition:color .15s}
+    .ft-si:hover{color:#fff}
+    .ft-contact-ttl{font-weight:700;font-size:15px;margin-bottom:18px}
+    .ft-link{
+      display:flex;align-items:center;gap:8px;
+      font-size:13px;color:rgba(255,255,255,.8);
+      text-decoration:none;margin-bottom:10px;transition:color .15s;
+    }
+    .ft-link:hover{color:#fff}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;text-align:center}
+    .ft-btm-links{display:flex;justify-content:center;gap:24px;margin-bottom:6px}
+    .ft-btm-links a{font-size:12.5px;color:rgba(255,255,255,.75);text-decoration:none;transition:color .15s}
+    .ft-btm-links a:hover{color:#fff}
+    .ft-copy{font-size:12px;color:rgba(255,255,255,.5)}
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="site-nav">
+
+  <!-- ★ LOGO: "Hiring" + filled double-mountain M + "ine" -->
+  <a href="" style="display:inline-flex;align-items:center;text-decoration:none;">
+    <svg viewBox="0 0 210 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:30px;width:auto;display:block;">
+      <!-- Hiring text -->
+      <text x="0" y="26" font-family="Sora,sans-serif" font-weight="800" font-size="25" fill="#6251e0" letter-spacing="-0.5">Hiring</text>
+
+      <!--
+        Mountain M icon:
+        Two triangles side-by-side sharing the centre peak point.
+        Left triangle: base 98–122, apex at x=110
+        Right triangle: base 110–134, apex at x=122
+        They share the vertical at x=110–122 so they look joined like "M"
+      -->
+      <!-- Left big mountain (filled purple) -->
+      <polygon points="98,27  110,4  122,27" fill="#6251e0"/>
+      <!-- Left mountain snow-cap (small white inner triangle near top) -->
+      <polygon points="110,4  106.5,14  113.5,14" fill="#ffffff"/>
+
+      <!-- Right big mountain (filled purple, slightly lighter to show depth) -->
+      <polygon points="110,27  122,4  134,27" fill="#6251e0" opacity="0.82"/>
+
+      <!-- ine text -->
+      <text x="137" y="26" font-family="Sora,sans-serif" font-weight="800" font-size="25" fill="#6251e0" letter-spacing="-0.5">ine</text>
+    </svg>
+  </a>
+
+  <!-- Nav links -->
+  <ul class="nav-links d-none d-lg-flex">
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">People</a></li>
+    <li><a href="#">Tools <i class="bi bi-chevron-down" style="font-size:10px"></i></a></li>
+    <li><a href="#">Jobs</a></li>
+    <li><a href="#">Login</a></li>
+    <li><a href="#">Join Now</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-emp">Employee / Post Job</button>
+    <div class="toggle-wrap">
+      <i class="bi bi-moon-stars" style="font-size:15px;color:#6b7280"></i>
+      <button class="toggle-sw"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-badges">
+      <span class="hero-badge">Cover Letter Hub</span>
+      <span class="hero-badge">AI + ATS + HR Quality</span>
+    </div>
+    <h1 class="hero-title">Build job-winning cover letters in minutes.</h1>
+    <p class="hero-sub">Generate from resume and profile, score for ATS + readability, rewrite by tone, save versions, and push directly to Easy Apply.</p>
+    <div class="hero-btns">
+      <button class="btn-white"><i class="bi bi-stars"></i> GENERATE COVER LETTER</button>
+      <button class="btn-studio-outline"><i class="bi bi-box-arrow-up-right"></i> OPEN STUDIO</button>
+    </div>
+    <div class="hero-pills">
+      <span class="hero-pill"><i class="bi bi-coin"></i> 0 credits available</span>
+      <span class="hero-pill"><i class="bi bi-bar-chart-line"></i> Generated: 0 | Streak: 0</span>
+    </div>
   </div>
 </div>
 
+<!-- ═══ MAIN GRID ═══ -->
+<div class="page-grid">
 
+  <!-- LEFT -->
+  <div>
+    <div class="card">
+      <div class="signin-bar">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>Sign in required to use generator, scoring, rewrite, save, export, and Easy Apply actions.</span>
+      </div>
 
+      <div class="studio-hdr">
+        <span class="studio-ttl">Cover Letter Studio</span>
+        <div class="studio-meta">
+          <button class="btn-redeem"><i class="bi bi-gem"></i> REDEEM (50 DIAMONDS)</button>
+          <span class="meta-cr">Credits: 0 | Daily free: Used</span>
+        </div>
+      </div>
 
+      <div class="form-row">
+        <div class="f-mode"><label class="f-label">Mode</label><select class="f-sel"><option>General</option><option>Job-Specific</option></select></div>
+        <div class="f-flex"><label class="f-label">&nbsp;</label><input class="f-inp" type="text" placeholder="Role"></div>
+        <div class="f-flex"><label class="f-label">&nbsp;</label><input class="f-inp" type="text" placeholder="Company"></div>
+      </div>
 
+      <div class="form-row">
+        <div class="f-tone"><label class="f-label">Tone</label><select class="f-sel"><option>Professional</option><option>Confident</option><option>Formal</option><option>Human</option></select></div>
+        <div class="f-len"><label class="f-label">Length</label><select class="f-sel"><option>Standard</option><option>Short</option><option>Long</option></select></div>
+        <div class="f-flex"><label class="f-label">&nbsp;</label><input class="f-inp" type="text" placeholder="Job ID (optional)"></div>
+        <div class="f-flex"><label class="f-label">&nbsp;</label><input class="f-inp" type="text" placeholder="Resume ID (optional)"></div>
+      </div>
 
+      <div class="action-row">
+        <button class="btn-gen"><i class="bi bi-stars"></i> Generate</button>
+        <button class="btn-ghost"><i class="bi bi-graph-up-arrow"></i> Score</button>
+        <button class="btn-ghost"><i class="bi bi-floppy2"></i> Save</button>
+      </div>
 
+      <input class="inp-title" type="text" placeholder="Title">
+      <textarea class="studio-ta" placeholder="Cover Letter"></textarea>
+      <div class="wc">Word count: 0 (recommended: 200-300)</div>
 
+      <div class="rtags">
+        <span class="rtag"><i class="bi bi-arrow-clockwise"></i> Shorten</span>
+        <span class="rtag"><i class="bi bi-arrow-clockwise"></i> More Confident</span>
+        <span class="rtag"><i class="bi bi-arrow-clockwise"></i> More Formal</span>
+        <span class="rtag"><i class="bi bi-arrow-clockwise"></i> ATS Optimized</span>
+        <span class="rtag"><i class="bi bi-arrow-clockwise"></i> Human Tone</span>
+      </div>
 
+      <div class="score-hint">Run score analysis to view ATS and readability insights.</div>
 
+      <div class="export-row">
+        <button class="btn-exp"><i class="bi bi-copy"></i> COPY</button>
+        <button class="btn-exp pdf"><i class="bi bi-download"></i> DOWNLOAD PDF</button>
+        <button class="btn-exp"><i class="bi bi-envelope"></i> EMAIL-READY COPY</button>
+        <button class="btn-exp dis"><i class="bi bi-send"></i> Use this in Easy Apply</button>
+      </div>
+    </div>
 
+    <div class="card">
+      <div class="sec-ttl">How AI Works</div>
+      <p class="sec-body">We combine your selected context (profile, role, company, and optional JD) to draft a factual letter, then score it for ATS relevance and recruiter readability before optimization.</p>
+    </div>
 
+    <div class="card">
+      <div class="jmap-hdr">
+        <div class="sec-ttl" style="margin-bottom:0">Journey Map</div>
+        <span class="steps-pill">5 Steps</span>
+      </div>
+      <div class="step-row"><div class="step-num">1</div><div><div class="step-name">Input</div><div class="step-desc">General or job-specific mode with role, company, JD.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div><div class="step-name">Generate</div><div class="step-desc">AI drafts a professional cover letter from your profile.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div><div class="step-name">Score</div><div class="step-desc">Get ATS match, readability, impact, and missing keywords.</div></div></div>
+      <div class="step-row"><div class="step-num">4</div><div><div class="step-name">Optimize</div><div class="step-desc">One-click rewrite: shorten, formal, confident, ATS, human tone.</div></div></div>
+      <div class="step-row"><div class="step-num">5</div><div><div class="step-name">Export / Apply</div><div class="step-desc">Copy, PDF, email-ready output, or use in Easy Apply.</div></div></div>
+    </div>
 
+    <div class="card">
+      <div class="sec-ttl">FAQ</div>
+      <div class="faq-row"><div class="faq-q">Can I use Cover Letter Hub without applying to a job?</div><div class="faq-a">Yes. You can generate, score, rewrite, save, and export independently.</div></div>
+      <div class="faq-row"><div class="faq-q">Is this cover letter ATS-friendly?</div><div class="faq-a">Scoring includes match and missing keyword analysis to improve ATS relevance.</div></div>
+      <div class="faq-row"><div class="faq-q">Can I edit AI output?</div><div class="faq-a">Yes. Every generated draft is editable before saving/exporting.</div></div>
+      <div class="faq-row"><div class="faq-q">How do I use a saved draft in Easy Apply?</div><div class="faq-a">Save in Vault and click Use in Easy Apply, or open any job and import the latest vault draft.</div></div>
+    </div>
+  </div>
 
+  <!-- RIGHT SIDEBAR -->
+  <div>
+    <div class="card">
+      <div class="sb-ttl">Template Gallery</div>
+      <div class="sb-sub">Starter drafts by role/seniority. Pick one and customize in Studio.</div>
+      <div class="tmpl">
+        <div class="tmpl-name">General Professional</div>
+        <div class="tmpl-role">Software Engineer · general · professional</div>
+        <div class="tmpl-prev">Dear Hiring Manager, I am writing to express my interest in the role at your organization. I bring practical project ex...</div>
+        <button class="btn-use">USE TEMPLATE</button>
+      </div>
+      <div class="tmpl">
+        <div class="tmpl-name">Mid-level Technical</div>
+        <div class="tmpl-role">Frontend Engineer · mid · technical</div>
+        <div class="tmpl-prev">Dear Hiring Team, I am applying for the Frontend Engineer position. I have built responsive interfaces, collaborated ac...</div>
+        <button class="btn-use">USE TEMPLATE</button>
+      </div>
+    </div>
 
+    <div class="card">
+      <div class="sb-ttl">How Scoring Works</div>
+      <div class="sc-row"><div class="sc-name">Job Match Score</div><div class="sc-desc">Measures role and JD keyword alignment.</div></div>
+      <div class="sc-row"><div class="sc-name">Readability</div><div class="sc-desc">Checks clarity, sentence flow, and recruiter readability.</div></div>
+      <div class="sc-row"><div class="sc-name">Impact Language</div><div class="sc-desc">Evaluates action verbs and achievement-focused writing.</div></div>
+      <div class="sc-row"><div class="sc-name">Missing Keywords</div><div class="sc-desc">Shows high-priority keywords you should add.</div></div>
+    </div>
 
+    <div class="card">
+      <div class="vault-hdr">
+        <div class="sb-ttl" style="margin-bottom:0">Cover Letter Vault</div>
+        <button class="btn-refresh">REFRESH</button>
+      </div>
+      <div class="vault-empty">No saved cover letters yet.</div>
+    </div>
 
+    <div class="card">
+      <div class="sb-ttl">Trust &amp; Privacy</div>
+      <div class="trust-line">Plain text output, no fake claims or fabricated achievements.</div>
+      <div class="trust-line">You control edits before save/export/apply.</div>
+      <div class="trust-line">Your saved drafts are private to your account.</div>
+    </div>
+  </div>
 
+</div>
 
+<!-- FLOATING CTA -->
+<button class="float-cta">Generate Cover Letter</button>
 
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="ft-grid">
+    <div>
+      <!-- Footer logo: white version of same mountain M -->
+      <svg viewBox="0 0 210 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto;display:block;margin-bottom:8px;">
+        <text x="0" y="26" font-family="Sora,sans-serif" font-weight="800" font-size="25" fill="#ffffff" letter-spacing="-0.5">Hiring</text>
+        <polygon points="98,27  110,4  122,27" fill="#ffffff"/>
+        <polygon points="110,4  106.5,14  113.5,14" fill="rgba(100,80,220,0.4)"/>
+        <polygon points="110,27  122,4  134,27" fill="#ffffff" opacity="0.8"/>
+        <text x="137" y="26" font-family="Sora,sans-serif" font-weight="800" font-size="25" fill="#ffffff" letter-spacing="-0.5">ine</text>
+      </svg>
 
+      <div class="ft-tagline">Built with ❤️ in Pakistan for the World.</div>
+      <p class="ft-desc">HiringMine bridges top talent and visionary companies through a smart, streamlined platform. Empowering candidates to shine, and employers to hire better — faster. Your next opportunity, powered by technology and trust.</p>
+      <div class="ft-follow">Follow us</div>
+      <div class="ft-socials">
+        <a href="#" class="ft-si"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="ft-si"><i class="bi bi-whatsapp"></i></a>
+        <a href="#" class="ft-si"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ft-si"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
 
+    <div></div>
 
+    <div>
+      <div class="ft-contact-ttl">Contact Us</div>
+      <a class="ft-link" href="mailto:portal.hiringmine@gmail.com"><i class="bi bi-envelope"></i> portal.hiringmine@gmail.com</a>
+      <a class="ft-link" href="#">Life at HiringMine</a>
+      <a class="ft-link" href="#">About HiringMine</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-btm-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Condition</a>
+    </div>
+    <div class="ft-copy">Copyright Hiringmine 2026. All Rights Reserved</div>
+  </div>
+</footer>
 
-
-
-
-
-
-
-
-
-
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
